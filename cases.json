@@ -1,0 +1,80 @@
+[
+  {
+    "id": "recipient",
+    "title": "Who receives the parcel?",
+    "zhTitle": "包裹到底寄给谁？",
+    "hint": "Both names appear exactly once. They traded places between the two delivery modes.",
+    "en": "{mode, select, gift {Send to {recipient}} other {Send to {buyer}}}",
+    "zh": "{mode, select, gift {寄给{buyer}} other {寄给{recipient}}}",
+    "fix": "{mode, select, gift {寄给{recipient}} other {寄给{buyer}}}",
+    "rule": "slots", "status": "BLOCK", "input": {"mode":"gift"}, "total": 2, "failing": 2
+  },
+  {
+    "id": "ticket",
+    "title": "The unreachable singular",
+    "zhTitle": "不会触发的单数分支",
+    "hint": "Even at 1, Chinese cardinal plurals use other. Reserve =1 when the single-ticket layout needs its own field.",
+    "en": "{n, plural, one {Ticket {serial}} other {# tickets}}",
+    "zh": "{n, plural, one {票号 {serial}} other {# 张票}}",
+    "fix": "{n, plural, =1 {票号 {serial}} other {# 张票}}",
+    "rule": "slots", "status": "BLOCK", "input": {"n":1}, "total": 2, "failing": 1
+  },
+  {
+    "id": "link",
+    "title": "What can I click?",
+    "zhTitle": "点姓名，还是点提示？",
+    "hint": "Neither a missing name nor a missing tag. The actionable text moved outside the link.",
+    "en": "Contact <link>{host}</link>",
+    "zh": "<link>联系</link>{host}",
+    "fix": "联系<link>{host}</link>",
+    "rule": "scope", "status": "BLOCK", "input": {}, "total": 1, "failing": 1
+  },
+  {
+    "id": "nested",
+    "title": "A rare missing collection code",
+    "zhTitle": "第 97 份订单缺少取件码",
+    "hint": "Only the warehouse option at exactly 97 units loses its code. Both controls are needed to expose the difference.",
+    "en": "{mode, select, pickup {{n, plural, =97 {Bay {bay} code {code}} other {Bay {bay}}}} other {Courier {driver}}}",
+    "zh": "{mode, select, pickup {{n, plural, other {仓位 {bay}}}} other {配送员 {driver}}}",
+    "fix": "{mode, select, pickup {{n, plural, =97 {仓位 {bay} 取件码 {code}} other {仓位 {bay}}}} other {配送员 {driver}}}",
+    "rule":"slots", "status":"BLOCK", "input":{"mode":"pickup","n":97}, "total":6, "failing":1
+  },
+  {
+    "id": "escaped",
+    "title": "Printed braces",
+    "zhTitle": "花括号变成了固定文字",
+    "hint": "ICU apostrophe quoting turns a real argument into literal text. The placeholder now prints verbatim.",
+    "en": "Collection code: {pin}",
+    "zh": "取件码：'{pin}'",
+    "fix": "取件码：{pin}",
+    "rule":"slots", "status":"BLOCK", "input":{}, "total":1, "failing":1
+  },
+  {
+    "id":"selector",
+    "title":"The caller never sent this key",
+    "zhTitle":"调用端没有这个字段",
+    "hint":"The interface supplies tier. The translation asks for plan. The checker stops before comparing arms.",
+    "en":"{tier, select, plus {Team {team}} other {User {user}}}",
+    "zh":"{plan, select, plus {团队 {team}} other {用户 {user}}}",
+    "fix":"{tier, select, plus {团队 {team}} other {用户 {user}}}",
+    "rule":"selector", "status":"BLOCK", "total":null
+  },
+  {
+    "id":"reorder",
+    "title":"Different order, same contract",
+    "zhTitle":"语序变了，变量没丢",
+    "hint":"A counterexample to strict string comparison. A zero-offset pound and a default number display use the same count.",
+    "en":"{n, plural, one {{name} owns # pass} other {{name} owns # passes}}",
+    "zh":"{n, plural, other {共 {n, number} 张通行证，持有人为{name}}}",
+    "rule":"partition", "status":"MATCH", "total":2, "failing":0
+  },
+  {
+    "id":"review",
+    "title":"A deliberate handoff",
+    "zhTitle":"超出范围，交给人工",
+    "hint":"Subtracting a plural offset changes both routing and number display. This profile defers the case for manual review.",
+    "en":"{n, plural, offset:1 one {One guest} other {# guests}}",
+    "zh":"{n, plural, offset:1 other {# 位访客}}",
+    "rule":"selector", "status":"REVIEW", "total":null
+  }
+]

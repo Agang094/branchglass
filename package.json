@@ -1,0 +1,27 @@
+{
+  "name": "branchglass",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An English / Chinese ICU message contract audit with concrete witnesses and replayable Knolo evidence",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test audit.test.mjs",
+    "demo": "node demo.mjs",
+    "verify": "node evidence.mjs verify",
+    "rebuild": "node evidence.mjs rebuild",
+    "check": "npm test && npm run verify && npm run rebuild && node demo.mjs --check"
+  },
+  "dependencies": {
+    "@formatjs/icu-messageformat-parser": "2.11.4",
+    "@knolo/box": "0.1.2",
+    "@knolo/cli": "6.2.11",
+    "@knolo/mcp": "0.2.4"
+  },
+  "devDependencies": {
+    "intl-messageformat": "10.7.18"
+  }
+}
